@@ -1,5 +1,6 @@
 import api from './api/api';
 import './App.css';
+import BoardList from './pages/BoardList';
 import Login from './pages/Login';
 import Signup from './pages/Signup';
 import { useEffect, useState } from 'react';
@@ -70,6 +71,10 @@ function App() {
 
     {page === "signup" && (
       <Signup />
+    )}
+
+    {page === "home" && (
+      <BoardList /> 
     )}
 
     </div>
