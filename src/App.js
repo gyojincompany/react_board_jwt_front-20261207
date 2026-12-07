@@ -1,4 +1,4 @@
-import logo from './logo.svg';
+import api from './api/api';
 import './App.css';
 import Login from './pages/Login';
 import Signup from './pages/Signup';
@@ -7,7 +7,7 @@ import { useEffect, useState } from 'react';
 function App() {
 
   const [user, setUser] = useState(null); //user->현재 로그인한 사용자의 이름, null->비로그인 상태
-  const [page, setPasge] = useState("home"); //page->현재 보여질 화면의 이름, 초기값 home 페이지
+  const [page, setPage] = useState("home"); //page->현재 보여질 화면의 이름, 초기값 home 페이지
 
   useEffect(() => {
 
@@ -34,6 +34,16 @@ function App() {
 
   },[]); //[]->마운트될때 실행
 
+  //로그아웃
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+
+    setUser(null);
+    setPage("home");
+
+    alert("로그아웃 되었습니다.");
+  }
+
   return (
     <div className="App">
       <h1>JWT 게시판</h1>
@@ -41,12 +51,12 @@ function App() {
       {user?(
         <div>
           <p>{user}님 환영합니다.</p>
-          <button>로그아웃</button>
+          <button onClick={handleLogout}>로그아웃</button>
         </div>
       ) : (
         <div>
-          <button>로그인</button>
-          <button>회원가입</button>
+          <button onClick={() => setPage("login")}>로그인</button>
+          <button onClick={() => setPage("signup")}>회원가입</button>
         </div>
       )    
     }

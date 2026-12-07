@@ -6,7 +6,7 @@ function Signup() {
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
 
-    const handleSingup = async () => {
+    const handleSignup = async () => {
         try{
 
             const res = await api.post(
@@ -34,7 +34,7 @@ function Signup() {
             <br />
             <input type="password" placeholder="비밀번호" value={password} onChange={(e) => setPassword(e.target.value)} />
             <br />
-            <button onClick={handleSingup}>회원가입</button>
+            <button onClick={handleSignup}>회원가입</button>
         </div>
     );
 }

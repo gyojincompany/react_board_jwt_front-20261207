@@ -1,3 +1,6 @@
+import { useState } from "react";
+import api from "../api/api";
+
 function Login() {
 
     const [username, setUsername] = useState("");
@@ -32,7 +35,7 @@ function Login() {
             <br />
             <input type="password" placeholder="비밀번호" value={password} onChange={(e) => setPassword(e.target.value)} />
             <br />
-            <button onClick={handleSingup}>로그인</button>
+            <button onClick={handleLogin}>로그인</button>
         </div>
     );
 }
