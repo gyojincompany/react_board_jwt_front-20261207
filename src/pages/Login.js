@@ -1,7 +1,7 @@
 import { useState } from "react";
 import api from "../api/api";
 
-function Login() {
+function Login({onLogin}) {
 
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
@@ -18,6 +18,8 @@ function Login() {
 
             //로그인 성공 후 돌아오는 jwt 토큰을 localstorage에 저장
             localStorage.setItem("token",res.data.token);
+
+            onLogin(res.data.username);
 
             alert("로그인 성공");
 

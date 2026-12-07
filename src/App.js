@@ -62,7 +62,10 @@ function App() {
     }
 
     {page === "login" && (
-      <Login  />        
+      <Login onLogin={(username) => {
+        setUser(username);
+        setPage("home");
+      }} />        
     )}
 
     {page === "signup" && (
