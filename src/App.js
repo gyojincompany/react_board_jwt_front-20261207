@@ -6,6 +6,7 @@ import Login from './pages/Login';
 import Signup from './pages/Signup';
 import { useEffect, useState } from 'react';
 
+
 function App() {
 
   const [user, setUser] = useState(null); //user->현재 로그인한 사용자의 이름, null->비로그인 상태
@@ -48,6 +49,7 @@ function App() {
 
   return (
     <div className="App">
+      
       <h1>JWT 게시판</h1>
 
       {user?(

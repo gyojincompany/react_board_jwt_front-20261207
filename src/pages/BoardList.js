@@ -1,9 +1,12 @@
 import { useEffect, useState } from "react";
 import api from "../api/api";
 
+
 function BoardList() {
 
     const [boardList, setBoardList] = useState([]); //boardList->게시글 리스트
+
+    
 
     const getBoardList = async () => {
         try{
@@ -37,8 +40,8 @@ function BoardList() {
     }
 
 
-    return (
-        <div>
+    return (        
+        <div>            
             <h2>게시판</h2>
             <table border="1" width="800px">
                 <thead>
@@ -46,7 +49,8 @@ function BoardList() {
                         <th>번호</th>
                         <th>제목</th>
                         <th>작성자</th>
-                        <th>관리</th>
+                        
+                        <th>삭제</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -54,7 +58,7 @@ function BoardList() {
                         <tr key={board.id}>
                             <td>{board.id}</td>
                             <td>{board.title}</td>
-                            <td>{board.author}</td>
+                            <td>{board.author}</td>                            
                             <td>
                                 <button onClick={() => handleDelete(board.id)}>삭제</button>
                             </td>
