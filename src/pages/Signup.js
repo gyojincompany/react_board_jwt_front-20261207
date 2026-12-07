@@ -20,7 +20,10 @@ function Signup() {
             alert(res.data); //회원 성공 메세지 경고창
 
         } catch(err) {
-            alert("회원가입 실패!");
+            alert(
+                err.res?.data || "회원가입 실패"
+            );
+            
         }
     }
 
