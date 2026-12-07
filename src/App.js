@@ -1,6 +1,7 @@
 import api from './api/api';
 import './App.css';
 import BoardList from './pages/BoardList';
+import BoardWrite from './pages/BoardWrite';
 import Login from './pages/Login';
 import Signup from './pages/Signup';
 import { useEffect, useState } from 'react';
@@ -61,6 +62,11 @@ function App() {
         </div>
       )    
     }
+    
+    {user&&(
+      <button onClick={()=>setPage("write")}>글쓰기</button>
+    )}
+
 
     {page === "login" && (
       <Login onLogin={(username) => {
@@ -75,6 +81,10 @@ function App() {
 
     {page === "home" && (
       <BoardList /> 
+    )}
+
+    {page === "write" && (
+      <BoardWrite onComplete={() => setPage("home")} /> 
     )}
 
     </div>
